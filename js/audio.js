@@ -1,4 +1,5 @@
-/* Background song: starts on the first tap (door open), loops, fades in, toggle button */
+
+/* Nikah Invitation Background Music */
 (function (global) {
   'use strict';
 
@@ -8,87 +9,115 @@
   const audio = document.getElementById('bg-audio');
   const toggleBtn = document.getElementById('audio-toggle-btn');
   const icon = document.getElementById('audio-icon');
+  const doorBtn = document.getElementById('open-invite-btn');
 
   let wantPlaying = false;
   let fadeTimer = null;
 
-  function notify(text) {
-    if (global.InviteToast) global.InviteToast.show(text);
+  function notify(message) {
+    if (global.InviteToast) {
+      global.InviteToast.show(message);
+    }
   }
 
   function renderState(isOn) {
-    if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(isOn));
-    if (icon) icon.textContent = isOn ? '🔊' : '🔇';
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(isOn));
+    }
+    if (icon) {
+      icon.textContent = isOn ? '🔊' : '🔇';
+    }
   }
 
   function fadeTo(volume, duration) {
-    window.clearInterval(fadeTimer);
-    if (!audio) return;
+    clearInterval(fadeTimer);
+
     const steps = 20;
     const delta = (volume - audio.volume) / steps;
     let count = 0;
-    fadeTimer = window.setInterval(() => {
-      count += 1;
-      audio.volume = Math.min(1, Math.max(0, audio.volume + delta));
+
+    fadeTimer = setInterval(() => {
+      count++;
+      audio.volume = Math.max(0, Math.min(1, audio.volume + delta));
+
       if (count >= steps) {
+        clearInterval(fadeTimer);
         audio.volume = volume;
-        window.clearInterval(fadeTimer);
       }
     }, duration / steps);
   }
 
   async function start() {
     if (!audio || wantPlaying) return;
+
     wantPlaying = true;
     audio.volume = 0;
+
     try {
       await audio.play();
       renderState(true);
       fadeTo(TARGET_VOLUME, FADE_MS);
-    } catch (err) {
+    } catch (error) {
       wantPlaying = false;
       renderState(false);
-      notify(
-        audio.error
-          ? 'Song file could not be loaded (check audio folder)'
-          : 'Tap the 🔇 button to play music'
-      );
+      notify('Unable to play music. Please check the audio file.');
+      console.error('Audio playback error:', error);
     }
   }
 
   function stop() {
     wantPlaying = false;
-    window.clearInterval(fadeTimer);
+    clearInterval(fadeTimer);
+
     if (audio) audio.pause();
+
     renderState(false);
   }
 
   function toggle() {
-    if (wantPlaying) stop();
-    else start();
+    if (wantPlaying) {
+      stop();
+    } else {
+      start();
+    }
   }
 
   function init() {
     if (!audio) return;
+
     audio.loop = true;
     audio.volume = 0;
     renderState(false);
 
-    if (toggleBtn) toggleBtn.addEventListener('click', toggle);
+    // Start music when guest opens the invitation
+    if (doorBtn) {
+      doorBtn.addEventListener('click', start);
+    }
+
+    // Music on/off button
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', toggle);
+    }
 
     audio.addEventListener('error', () => {
       wantPlaying = false;
       renderState(false);
-      notify('Song file could not be loaded (check audio folder)');
+      notify('Song file not found. Check audio/nikahsong.mp3');
     });
 
     document.addEventListener('visibilitychange', () => {
-      if (!wantPlaying || !audio) return;
-      if (document.hidden) audio.pause();
-      else audio.play().catch(() => {});
+      if (!wantPlaying) return;
+
+      if (document.hidden) {
+        audio.pause();
+      } else {
+        audio.play().catch(console.error);
+      }
     });
   }
 
   init();
+
   global.InviteAudio = { start, stop, toggle };
+
 })(window);
