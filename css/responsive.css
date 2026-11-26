@@ -1,0 +1,195 @@
+/* Responsive finishing layer: phones, tablets, desktops */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+
+html.invite-locked,
+body.invite-locked {
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: pan-x;
+}
+
+body.invite-locked {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+}
+
+body:not(.invite-locked) {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.invitation-shell {
+  width: 100%;
+  max-width: 560px;
+  min-height: 100dvh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  overflow: clip;
+}
+
+#scene-hero {
+  min-height: max(620px, 100svh);
+  isolation: isolate;
+}
+
+#door-overlay {
+  position: absolute;
+  inset: 0;
+  min-height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+#open-invite-btn {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+img, svg, canvas, video { max-width: 100%; }
+button, a, input { font: inherit; }
+
+input {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 16px;
+}
+
+.mughal-card,
+article,
+section,
+footer { min-width: 0; }
+
+.mughal-card { overflow-wrap: anywhere; }
+
+#scratch-canvas {
+  display: block;
+  touch-action: none;
+  max-width: 100%;
+}
+
+#toast-banner {
+  width: max-content;
+  max-width: calc(100vw - 28px);
+  text-align: center;
+  white-space: normal;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+}
+
+nav[aria-label="விரைவு செயல்பாடுகள்"] {
+  width: min(94%, 520px);
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 8px;
+  gap: 6px;
+}
+
+nav[aria-label="விரைவு செயல்பாடுகள்"] button,
+nav[aria-label="விரைவு செயல்பாடுகள்"] a {
+  min-height: 42px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .invitation-shell { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+
+  #scene-hero > .relative.z-10.flex-1 {
+    padding-inline: 12px;
+    padding-top: 26px;
+  }
+
+  .mughal-card {
+    border-radius: 21px;
+    box-shadow:
+      0 10px 24px -10px rgba(38, 51, 29, 0.18),
+      inset 0 0 0 4px rgba(245, 233, 214, 0.9),
+      inset 0 0 0 5px rgba(200, 168, 120, 0.65);
+  }
+
+  #scene-invitation,
+  #scene-savedate,
+  #scene-venue,
+  #scene-kids {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  nav[aria-label="விரைவு செயல்பாடுகள்"] {
+    width: calc(100% - 16px);
+    gap: 4px;
+    padding: 6px;
+  }
+
+  nav[aria-label="விரைவு செயல்பாடுகள்"] button,
+  nav[aria-label="விரைவு செயல்பாடுகள்"] a {
+    padding-inline: 7px;
+    font-size: 10px;
+  }
+
+  #audio-toggle-btn { width: 36px; height: 36px; }
+}
+
+@media (min-width: 540px) {
+  .invitation-shell { max-width: 620px; }
+  #scene-hero { min-height: min(100dvh, 900px); }
+}
+
+@media (min-width: 768px) {
+  body:not(.invite-locked) { padding: 24px 16px; }
+
+  .invitation-shell {
+    max-width: 700px;
+    border: 1px solid rgba(200, 168, 120, 0.5);
+    border-radius: 30px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.42);
+  }
+
+  #scene-hero {
+    min-height: 780px;
+    border-radius: 28px 28px 0 0;
+  }
+
+  #scene-invitation,
+  #scene-savedate,
+  #scene-venue,
+  #scene-kids {
+    padding-left: clamp(24px, 5vw, 44px);
+    padding-right: clamp(24px, 5vw, 44px);
+  }
+
+  #scene-invitation article,
+  #scene-venue article,
+  #scene-kids > div,
+  #scene-savedate > .mughal-card { max-width: 100%; }
+}
+
+@media (min-width: 1024px) {
+  .invitation-shell { max-width: 760px; }
+  #scene-hero { min-height: 820px; }
+}
+
+@media (max-height: 700px) and (max-width: 767px) {
+  #scene-hero { min-height: 650px; }
+  #scene-hero > .relative.z-10.flex-1 { padding-top: 22px; }
+  #scene-hero svg.w-full.h-36 { height: 112px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

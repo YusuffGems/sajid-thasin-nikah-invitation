@@ -1,0 +1,65 @@
+/* Components: doors, curtains, lanterns, petals */
+.door-panel {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease 0.15s;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.doors-opened .door-left { transform: translateX(-104%); opacity: 0; }
+.doors-opened .door-right { transform: translateX(104%); opacity: 0; }
+.doors-opened .door-seal {
+  transform: translate(-50%, -50%) scale(0.75);
+  opacity: 0;
+  pointer-events: none;
+}
+.doors-opened #door-overlay { pointer-events: none; }
+.doors-closed-done #door-overlay {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.silk-curtain {
+  background: repeating-linear-gradient(90deg, #EFE0C9 0px, #FBF5EB 14px, #DEC8A8 28px, #F7ECDA 42px);
+  box-shadow: inset 0 0 30px rgba(154, 120, 68, 0.25);
+  transition: transform 0.95s cubic-bezier(0.25, 1, 0.35, 1) 0.15s;
+  will-change: transform;
+}
+.doors-opened .curtain-left { transform: translateX(-82%) skewX(-3deg); }
+.doors-opened .curtain-right { transform: translateX(82%) skewX(3deg); }
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+.lantern-sway {
+  transform-origin: top center;
+  animation: lanternSway 4.8s ease-in-out infinite;
+}
+.lantern-sway-delay {
+  transform-origin: top center;
+  animation: lanternSway 5.4s ease-in-out infinite reverse;
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(-30px) translateX(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.75; }
+  100% { transform: translateY(560px) translateX(35px) rotate(260deg); opacity: 0; }
+}
+.petal {
+  position: absolute;
+  pointer-events: none;
+  animation: petalFall linear infinite;
+}
+
+.reveal-section {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern-sway,
+  .lantern-sway-delay,
+  .gold-foil-text,
+  .petal { animation: none; }
+}
